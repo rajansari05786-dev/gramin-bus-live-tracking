@@ -1,0 +1,6 @@
+{
+  "name": "Gramin Bus",
+  "description": "A bus booking and live tracking app for rural communities, featuring ETA predictions and seat selection.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

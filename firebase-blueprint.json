@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Bus": {
+      "title": "Bus",
+      "description": "Represents a bus in the tracking system",
+      "type": "object",
+      "properties": {
+        "busNumber": { "type": "string" },
+        "plateNumber": { "type": "string" },
+        "currentLocation": { "type": "object" },
+        "currentVillage": { "type": "string" },
+        "nextStop": { "type": "string" },
+        "status": { "type": "string", "enum": ["on-road", "stopped", "delayed", "arriving", "cancelled"] },
+        "lastUpdated": { "type": "string", "format": "date-time" },
+        "capacity": { "type": "number" },
+        "occupiedSeats": { "type": "array", "items": { "type": "number" } },
+        "routeId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "speed": { "type": "number" },
+        "distanceRemaining": { "type": "number" }
+      },
+      "required": ["busNumber", "status", "lastUpdated"]
+    },
+    "Route": {
+      "title": "Route",
+      "description": "A set of stops for a bus line",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "stops": {
+          "type": "array",
+          "items": { "type": "object" }
+        }
+      }
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "User seat reservation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "busId": { "type": "string" },
+        "seatNumber": { "type": "number" },
+        "from": { "type": "string" },
+        "to": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "pnr": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "User": {
+      "title": "User",
+      "description": "User profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["passenger", "driver", "admin"] },
+        "photoURL": { "type": "string" },
+        "language": { "type": "string", "enum": ["hi", "en"] }
+      }
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "method": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/buses/{busId}": { "schema": "Bus", "description": "Live status of buses" },
+    "/routes/{routeId}": { "schema": "Route", "description": "Static route definitions" },
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "User bookings" },
+    "/users/{userId}": { "schema": "User", "description": "User metadata" },
+    "/transactions/{id}": { "schema": "Transaction", "description": "Payment history" }
+  }
+}
